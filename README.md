@@ -38,6 +38,7 @@ for PDFs and `yt-dlp` for video URLs.
 | | `batch-pipeline` | Several recordings at once: settles the settings once, then runs one worker (subagent) per file, or per batch of about 4 when there are many, and reports one table. |
 | | `setup` | Writes your preferences file: sources, keys, model slots, servers, EQ, save targets. |
 | 1 | `retrieve-audio` | Fetches the newest recording from local folders, Google Drive, S3/MinIO/Wasabi/R2 or a URL. Stages the file when your tools run on another machine. |
+| 2 | `convert-raw` | Lossless archive of a raw recording: dual-mono stereo folded to mono after a measured check, FLAC at the original rate and bit depth, an optional Opus/MP3 listening copy, and length, MD5 and clipping checks. No processing. |
 | 2 | `preprocess-audio` | Optional denoise (FFT or DeepFilterNet), EQ presets, 6 s+ silence trimming, and mono 16 kHz in MP3 or Opus. |
 | 3 | `transcribe-audio` | Sends the audio to OpenRouter, AssemblyAI, Gemini or a local OpenAI-compatible server, and saves the output untouched. |
 | 4 | `clean-transcript` | Light cleanup (disfluencies, self-corrections, paragraphs) or heavy (adds headings and de-duplication, and fixes ASR errors with inline markers). |

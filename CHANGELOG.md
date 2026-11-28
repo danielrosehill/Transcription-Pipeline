@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.2.0 (2026-11-28)
+
+- New `convert-raw` skill and `scripts/convert_raw.py`: a lossless archive of a raw recording. It folds stereo to mono
+  only after measuring that the channels are duplicates (side 40 dB or more below mid), writes FLAC at the original
+  sample rate and bit depth, adds an optional Opus 48k or MP3 96k listening copy, and verifies length, MD5, peak and
+  clipping. Tested 2026-11-28 on a 30 s slice of a 16-bit, 44.1 kHz phone WAV: the stereo was dual mono (side 54.5 dB
+  below mid), the FLAC came out at 24% of the WAV, and the sample counts matched (1,323,008). A synthetic real-stereo
+  clip (440/660 Hz) was kept as stereo. The full 98-minute note went from a 1.04 GB WAV to a 246 MB FLAC.
+
 ## 3.1.0 (2026-11-02)
 
 - New `batch-pipeline` skill: several recordings in one request. Settles the shared settings once, then runs one
