@@ -100,6 +100,13 @@ it takes over), `Gemini-Transcription-MCP` (end of life), `OR-Audio-Transcriptio
 private router plugin. See [docs/prior-art.md](docs/prior-art.md) for what was carried over, what was dropped,
 and why it no longer uses MCP servers.
 
+## Complementary plugins
+
+- [`audio-production`](https://github.com/danielrosehill/Claude-Audio-Production-Plugin): Audio production — normalize, VAD, transcribe, diarize, podcast assembly, with engineering/podcast/transcript variants
+- [`audio-voice-id`](https://github.com/danielrosehill/audio-voice-id-plugin): Speaker diarization, voice enrollment, and identification for audio files — builds a local voiceprint library with…
+- [`text-corpus-analysis`](https://github.com/danielrosehill/Claude-Text-Corpus-Analysis-Plugin): Skills for analyzing large text corpora — topic modeling (BERTopic with temporal evolution), NER, categorization into…
+- [`voicenotes`](https://github.com/danielrosehill/Voicenotes-Plugin): Voicenotes.com: search, read, create
+
 ## License
 
 MIT
