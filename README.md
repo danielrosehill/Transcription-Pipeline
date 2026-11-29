@@ -43,7 +43,7 @@ for PDFs and `yt-dlp` for video URLs.
 | 3 | `transcribe-audio` | Sends the audio to OpenRouter, AssemblyAI, Gemini or a local OpenAI-compatible server, and saves the output untouched. |
 | 4 | `clean-transcript` | Light cleanup (disfluencies, self-corrections, paragraphs) or heavy (adds headings and de-duplication, and fixes ASR errors with inline markers). |
 | 4 | `label-speakers` | Turns Speaker A/B into real names, worked out from content, from voice descriptions, or from clips you listen to. |
-| 4 | `reshape-transcript` | Rewrites the transcript as a dev spec, notes, summary, minutes, to-do list, email, blog outline or post, one of the 206 prompts in the bundled library, or a template of your own. |
+| 4 | `reshape-transcript` | Rewrites the transcript as a dev spec, notes, summary, minutes, to-do list, email, blog outline or post, one of the 206 prompts in the [`text-transformations`](https://github.com/danielrosehill/Text-Transformations) library, or a template of your own. |
 | 5 | `format-document` | Typst PDF: either a clean document or a conversation layout with speech bubbles. |
 | 6 | `save-outputs` | Saves to the repo, a folder, Drive or a bucket. Includes the recording only if you ask, and can add an "Original idea recording" README link. |
 
@@ -53,13 +53,12 @@ overwritten.
 
 ## Text transformation library
 
-`templates/library/` holds 206 system prompts for turning dictated text into something else, in 14 categories:
-emails and correspondence, meetings, planning and tasks, documentation, career, business documents, structured
-data (JSON, CSV, YAML, TOML, `.ics`, SQL), tone and style, language (including Hebrew), publishing and social,
-AI prompts, personal journals, cleanup, and novelty styles. Agents search `index.json` and load one prompt at a
-time. You can also pass your own prompt. The prompts come from the
-[Text-Transformation-Prompts](https://huggingface.co/datasets/danielrosehill/Text-Transformation-Prompts-300525)
-dataset; this copy is now the maintained one (see [its README](templates/library/README.md)).
+The 206 text-transformation prompts (emails, minutes, plans, documentation, structured data such as JSON, CSV,
+YAML and `.ics`, tone shifts, Hebrew, novelty styles) live in their own plugin,
+[`text-transformations`](https://github.com/danielrosehill/Text-Transformations), so other tools can share them.
+`reshape-transcript` reads that library when it is installed or reachable through a skills catalogue; without it,
+the core reshape templates and your own templates still work. They were bundled here as `templates/library/`
+until 3.4.0 (2026-11-29).
 
 ## Your preferences stay out of the plugin
 
@@ -102,6 +101,7 @@ and why it no longer uses MCP servers.
 
 ## Complementary plugins
 
+- [`text-transformations`](https://github.com/danielrosehill/Text-Transformations): 206 text-transformation prompts (email, minutes, SOP, JSON/CSV/.ics, tone shifts); `reshape-transcript` uses them
 - [`audio-production`](https://github.com/danielrosehill/Claude-Audio-Production-Plugin): Audio production — normalize, VAD, transcribe, diarize, podcast assembly, with engineering/podcast/transcript variants
 - [`audio-voice-id`](https://github.com/danielrosehill/audio-voice-id-plugin): Speaker diarization, voice enrollment, and identification for audio files — builds a local voiceprint library with…
 - [`text-corpus-analysis`](https://github.com/danielrosehill/Claude-Text-Corpus-Analysis-Plugin): Skills for analyzing large text corpora — topic modeling (BERTopic with temporal evolution), NER, categorization into…

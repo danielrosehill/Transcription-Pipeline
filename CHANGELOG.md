@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.4.0 (2026-11-29)
+
+- The 206-prompt text-transformation library (`templates/library/`) moved to its own plugin, `text-transformations`
+  (`danielrosehill/Text-Transformations`, v1.0), so other plugins can share it. `reshape-transcript` now reads it from
+  that plugin (installed path, or `file:text-transformations/library/...` through a skills catalogue) and says so
+  when it is missing. Core reshape templates (`templates/reshape/`) are unchanged.
+- `complementary-plugins` lists `text-transformations`.
+
 ## 3.2.0 (2026-11-28)
 
 - New `convert-raw` skill and `scripts/convert_raw.py`: a lossless archive of a raw recording. It folds stereo to mono
