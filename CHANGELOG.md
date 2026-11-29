@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.4.1 (2026-11-29)
+
+- Library count updated: `text-transformations` v1.1 merged five sibling prompt repos and now has 275 prompts in 15 categories (was 206 in 14).
+
 ## 3.4.0 (2026-11-29)
 
 - The 206-prompt text-transformation library (`templates/library/`) moved to its own plugin, `text-transformations`

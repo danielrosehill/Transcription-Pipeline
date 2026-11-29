@@ -13,7 +13,7 @@ Look in this order, first match wins:
 1. `<prefs>/templates/<name>.md` (the user's own; path in the `setup` skill)
 2. `${CLAUDE_PLUGIN_ROOT}/templates/reshape/<name>.md`: the core set, written for transcripts:
    `dev-spec` (suffix `spec`), `notes`, `summary`, `minutes`, `todo`, `email`, `blog-outline`, `blog-post`.
-3. The **`text-transformations`** plugin's library: 206 text-transformation prompts in 14 categories (cover letter,
+3. The **`text-transformations`** plugin's library: 275 text-transformation prompts in 15 categories (cover letter,
    SOP, SITREP, BLUF email, calendar entries as `.ics`, CSV/YAML/JSON, Hebrew email, tone shifts...). Find it at
    `<plugins>/text-transformations/library/` when installed, or read it through a skills catalogue as
    `file:text-transformations/library/index.json` and `file:text-transformations/library/<path>`. Search
@@ -29,7 +29,7 @@ the prompt. If the user is likely to ask for it again, offer to save it to `<pre
 for a library prompt they keep choosing.
 
 "What formats are there?": list the core set and the library categories with counts from `index.json` (the `text-transformations` plugin's `list-transformations` skill does this), not
-all 206 prompts.
+every prompt.
 
 ## Executor
 
